@@ -5,15 +5,17 @@ const { Schema } = mongoose;
 const userSchema = new Schema({
     name: {
         type: String,
-        required: true // optional, but recommended
+        required: true,
+        unique:true,
+       
     },
     phone: {
         type: Number,
-        required: true
+      required: false,
+        default:542525252
     }
 });
 
 // Create the model
-const User = mongoose.model('User', userSchema); // <-- typo fixed: 'modal' → 'model'
-
+const User = mongoose.model('User', userSchema); 
 module.exports = User; // export the model
